@@ -3,13 +3,13 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const MarkdownIt = require("markdown-it");
-const { activate } = require("../extension");
+const { extendMarkdownIt } = require("../anchors");
 
 // VS Code sets the slug and source line before calling the contributed renderer.
 function render(id, line = "43", previous) {
   const md = new MarkdownIt();
   if (previous) md.renderer.rules.heading_open = previous;
-  assert.equal(activate().extendMarkdownIt(md), md);
+  assert.equal(extendMarkdownIt(md), md);
   const renderHeading = md.renderer.rules.heading_open;
   md.renderer.rules.heading_open = (tokens, i, options, env, self) => {
     if (id !== null) tokens[i].attrSet("id", id);
