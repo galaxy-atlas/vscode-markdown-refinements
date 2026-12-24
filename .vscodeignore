@@ -3,6 +3,7 @@
 !anchors.js
 !compact-tables.js
 !format.js
+!resolve-prettier.js
 !package.json
 !README.md
 !CHANGELOG.md

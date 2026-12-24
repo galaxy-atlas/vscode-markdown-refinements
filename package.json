@@ -2,7 +2,7 @@
   "name": "vscode-markdown-refinements",
   "displayName": "Markdown Refinements",
   "publisher": "galaxy-atlas",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "description": "Format compact Markdown tables with Prettier and follow Unicode heading links in VS Code’s built-in preview.",
   "engines": {
     "vscode": "^1.100.0"
@@ -40,11 +40,13 @@
   },
   "scripts": {
     "test": "node --test",
-    "package": "vsce package"
+    "prepackage": "node -e \"require('node:fs').mkdirSync('dist', { recursive: true })\"",
+    "package": "vsce package --out dist"
   },
   "devDependencies": {
     "@vscode/vsce": "4.1.1",
-    "markdown-it": "15.2.1"
+    "markdown-it": "15.2.1",
+    "prettier-3-7": "npm:prettier@3.7.4"
   },
   "license": "MIT",
   "dependencies": {

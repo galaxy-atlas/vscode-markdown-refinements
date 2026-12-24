@@ -2,10 +2,12 @@
 
 const path = require("node:path");
 const { createRequire } = require("node:module");
-const prettier = require("prettier");
+const { resolvePrettier } = require("./resolve-prettier");
 const compactTables = require("./compact-tables");
 
-exports.formatMarkdown = async function (source, { file, root, trusted, ...editorOptions } = {}) {
+exports.formatMarkdown = async function (source, options = {}) {
+  const { file, root, trusted, prettierPath, resolveGlobalModules, ...editorOptions } = options;
+  const { prettier, markdown } = await resolvePrettier({ file, root, trusted, prettierPath, resolveGlobalModules });
   let config = {};
   // Prettier configuration and third-party plugins can execute workspace code.
   if (file && trusted) {
@@ -22,6 +24,6 @@ exports.formatMarkdown = async function (source, { file, root, trusted, ...edito
     ...config,
     filepath: file,
     parser: "markdown",
-    plugins: [...plugins, compactTables]
+    plugins: [...plugins, compactTables(prettier, markdown)]
   });
 };
